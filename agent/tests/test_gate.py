@@ -6,6 +6,7 @@ tool handlers, as the model would call them, and checks that each fixed line goe
 word for word (the owner, 2026-11-11, fork 1A).
 """
 
+from datetime import date
 from types import SimpleNamespace
 
 from pipecat.flows import NO_RESPONSE
@@ -605,7 +606,10 @@ async def test_where_to_go_is_open_before_verification_and_reads_the_lists(ehr):
             text("line.place_hours", hours="Monday to Friday, 7 AM to 7 PM, and Saturday, 8 AM to 12 PM"),
         ]
     )
-    assert result["closed_days"][0]["name"] == "Thanksgiving" or result["closed_days"] == []
+    # The days still ahead on the real clock (ehr reads it), so not a fixed holiday: one test
+    # broke on 2026-12-02 once Thanksgiving had passed.
+    ahead = [d["date"] for d in result["closed_days"]]
+    assert ahead == sorted(ahead) and all(d >= date.today().isoformat() for d in ahead)
     # Only what was asked (a desk test, 2026-11-22): the hours alone, or the phone and the address.
     result, _ = await place_info({"place": "the x-ray place", "asks": ["hours"]}, fm)
     assert result["spoken_to_caller"] == text(
