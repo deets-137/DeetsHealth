@@ -2,7 +2,7 @@
 status: designed
 desk_test: none
 sources: [docs/architecture/images/health-demo-layout-2026-11-24.webp, agent/deets_agent/flow.py, agent/deets_agent/call.py, agent/deets_agent/llm.py, agent/deets_agent/prompts.py, agent/deets_agent/screen.py, agent/deets_agent/dev_server.py, agent/deets_agent/ehr_client.py, ehr/src/service.rs, ehr/src/store.rs, ehr/src/seal_key.rs, ehr/src/access.rs, ehr/src/audit.rs, ehr/migrations/0010_data_classes.sql, console/src/agent/api.ts, console/vite.config.ts, docs/ops/pipecat-worker-test/src/entry.py]
-updated: 2026-11-24
+updated: 2026-12-02
 ---
 # DeetsHealth — The public demo at deets.solutions/health
 
@@ -506,3 +506,65 @@ name that holds a space. The test ran from a folder at the drive's root.
   a Mac first.
 - **Voice in the demo:** not designed. It needs a WebSocket seat in place of WebRTC and a
   spend decision.
+
+## 11. Stage 0: the shell
+> **Part:** designed · 2026-12-02
+
+**The owner, 2026-12-02:** "Let's chat what it'd take to make DeetsHealth demo-able like
+DeetsMusic is, even if its just a UI shell", then "Stage 0 of it, can place it under
+deetshealth/demo/". So a static shell ships first, at
+`https://deets.solutions/deetshealth/demo/`, and the five hand-overs of §6 follow behind it.
+For the shell, that address replaces `/health/` of §3.5 and §4.7.
+
+**What it is.** DeetsMusic's web demo, done again here (`../DeetsMusic/docs/features/WEB-DEMO.md`
+§9): the real console, a second Vite build, and a shim loaded before `main.ts` that answers
+every request from a store in the visitor's own browser. No server, no Worker, no D1, no
+Claude. **No file in `console/src/` changes**: every request already goes through `at()` and
+`socketAt()` (`console/src/agent/api.ts`), so the shim wraps `fetch`, `WebSocket` and
+`EventSource` for paths under the page's base and leaves every other address alone.
+
+**What a visitor gets.**
+- Every page the console has, with the Local sandbox's patients and the shipped Defaults.
+- A save on a Config page makes a new version, kept in that visitor's browser.
+- A role picker in place of the fake login of §3.3: `/agent/me` answers with the picked role,
+  so the walls refuse with their real words, and each look, save and refusal writes an audit
+  row that Security › Audit Logs shows. The visitor sees only their own rows.
+- **Chat › Demo plays recorded calls**: the catalog and each record's events are files in the
+  build, so the timeline, the steps and the tools play as on the owner's PC.
+- **Chat › Testing plays a scripted call**: one of the kept scripts (`agent/tests/scripts/`),
+  the visitor sending the caller's next line from it and the agent's answers coming from that
+  script's recording. Other words are not offered: there is no model behind the page.
+- Analytics over the recorded calls.
+
+**What it gives up against §1** (each comes with the Worker): the one shared hospital, the
+versions other visitors see, the living audit log of every visitor, live calls and the cap.
+
+**Off, greyed, each with a toast** (§3.9): Epic mode, the voice seat, Import from Epic, Record
+and test, a person's picture.
+
+**The data is synthetic by construction.** The fixtures are generated from the real code: the
+shipped Defaults (`ehr/fixtures/hospital.json`, the prompt files, the vendors catalog), the
+sandbox (`ehr/fixtures/sandbox.json`), and the kept scripts run by the typed harness in
+`replay` mode into a temporary `--calls` folder (no tokens spent). **Never from the owner's dev
+store or `agent/calls/`**: Teams › People, the audit rows and the logs there hold friends' real
+names and emails. People and the audit trail start from a hand-written cast of made-up staff.
+The generator fails if any fixture holds an `@`, a phone number outside the sandbox's own, or
+a person's name outside the cast and the sandbox.
+
+**What carries into hand-over 5:** the demo build flag and its greyed controls, the host page
+on Deets.Solutions and its publish script, the fixtures as the Worker's seed. **What is thrown
+away:** the shim's handlers, when the Worker answers the same routes.
+
+**The build.**
+1. `console/demo/`: the shim, its handlers, the scripted call, the cast; the fixture generator
+   in `scripts/`.
+2. `vite.demo.config.ts` and `npm run demo:build` (base `./`).
+3. `scripts/demo-publish.mjs` after DeetsMusic's: build, copy to
+   `../DeetsSolutions/deetshealth/demo/app/`. Only from `main`, only on the owner's word.
+4. Deets.Solutions: the host page at `deetshealth/demo/` (the site's header, a page bar, a
+   frame holding the app), its `[ph]` strings, `_headers` lines, the Portfolio's Demo link.
+   Done in that repo, under its rules.
+
+**Desk test** (the owner's): open the page on a phone and a desktop; switch roles and see a
+wall refuse; save a Config page and see the new version; play a call in Demo; run a scripted
+call in Testing; read Audit Logs; press each greyed control.
