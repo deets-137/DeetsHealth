@@ -810,6 +810,36 @@ plays: The model calls it when the caller asks for medical advice.
 tab: Anytime
 name: Say it cannot give medical advice
 under: medical_question
+plays: The tool is called for a medical question that stands alone.
+
+## arg.medical_question.also_asked
+tab: Anytime
+name: Whether the caller also asked for something
+under: medical_question
+plays: The model fills it in each time it calls the tool. Never heard.
+
+## line.medical_question_then
+tab: Anytime
+name: Say it cannot give medical advice, then go on
+under: medical_question
+plays: The caller asked a medical question and for something else in one line.
+
+## note.after_medical
+tab: Anytime
+name: Note after the medical line
+under: medical_question
+plays: Sent to the model after the line that goes on. Never heard.
+
+## tool.off_topic
+tab: Anytime
+name: Decline an off-topic question
+under: off_topic
+plays: The model calls it when the caller asks for something that is not about a visit.
+
+## line.off_topic
+tab: Anytime
+name: Say it can only help with visits
+under: off_topic
 plays: Every time the tool is called.
 
 ## tool.place_info

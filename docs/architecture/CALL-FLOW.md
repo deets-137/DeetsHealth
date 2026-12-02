@@ -81,6 +81,9 @@ The shape, as a drawing: the docstring at the top of `agent/deets_agent/flow.py`
 | The safety reminder (after a warning, the same danger again; the call goes on) | `safety_reminder_fn` | `line.emergency_reminder`; the model's next step: `note.after_reminder` | FUTURE-SETTINGS.md §1 |
 | The emergency phrase screen | `EMERGENCY_PHRASES`, `CallerScreen` (`agent/deets_agent/screen.py`) | the patterns are in the code, each with its examples | FUTURE-SETTINGS.md §3 |
 | The medical-question line | `medical_question_fn` | `line.medical_question` | FUTURE-SETTINGS.md §2 |
+| A medical question and a request in one caller line: the line as a statement, then the request, in one turn (2026-11-24) | `medical_question_fn` (`also_asked`) | `line.medical_question_then`; the model's next step: `note.after_medical` | FUTURE-SETTINGS.md §2 |
+| The off-topic line (2026-11-24) | `off_topic_fn` | `line.off_topic` | — |
+| A time or a day of the month in the model's own words is checked as a value (2026-11-24) | `invented_values`, `_worded` (`agent/deets_agent/call.py`) | — | — |
 | Verification lines | `_identify_fn`, `_confirm_details_fn`, `_check_code_fn`, `_resend_code_fn` | `line.read_back`, `line.ask_details`, `line.birth_not_possible`, `line.name_not_said`, `line.code_sent`, `line.code_length`, `line.code_wrong`, `line.code_resent`, `line.verified` | — |
 | After the code, no second question when the caller already said what they need | `_identify_fn` (`caller_wants`, `CALLER_WANTS`), `_check_code_fn`, `CallFlow.wants` | `line.verified_go`; `note.after_verified` | FUTURE-SETTINGS.md §13.3 |
 | A slow read sent once more, quietly | `_once_more` (`find_visit`, `find_slots`) | — | EPIC.md §7.10 |

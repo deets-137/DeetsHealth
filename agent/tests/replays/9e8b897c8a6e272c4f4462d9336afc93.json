@@ -1,0 +1,208 @@
+{
+ "events": [
+  {
+   "message": {
+    "container": null,
+    "content": [],
+    "diagnostics": null,
+    "id": "msg_011ChNim9WNTzXp6ffr58XyU",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 339
+     },
+     "cache_creation_input_tokens": 339,
+     "cache_read_input_tokens": 6236,
+     "inference_geo": "us",
+     "input_tokens": 4,
+     "output_tokens": 4,
+     "output_tokens_details": null,
+     "server_tool_use": null,
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   },
+   "type": "message_start"
+  },
+  {
+   "content_block": {
+    "signature": "",
+    "thinking": "",
+    "type": "thinking"
+   },
+   "index": 0,
+   "type": "content_block_start"
+  },
+  {
+   "delta": {
+    "thinking": "",
+    "type": "thinking_delta"
+   },
+   "index": 0,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "signature": "CAQS8QgKEAgUGAI4AUIIdGhpbmtpbmcSDLla4fhQ5PWLy8uEsxoMWBrQB+a69L0e3LWwIjB4Ow/iQoFJoOwZzHiJF/PkzhrCXlQH4d6AfbaF/hrk/S8CZ+j7qWsP79co66eOUTcqjggFaYxXaqoBdcm886sUbj2PHTMFhn0FQfqea+luaz1cqwhaqS/FrrzFBGowJKKuiQLmLeQ3xoDORS3KFjaxm8yZ2FiD4Ql05NGDhgnJ5gjb8LVgvGAJeg8RGzP8sg4CWv88KUVL5Nekk408thQESBHaquTt4F8RUKrn0spLNqqEpm/KCvsa345F/sc+w7gIHbYnAwL3+2CUbHsvdchNL6y43GQeMGff4H01Ry3chppcUANJ72tCWItmfMPVHJvtNLL2/GL0LcIMOMhOqMglAK5fuC7P0JGTCTPgVDRvXdBc5Q7MpaV8M45gedzejB4xuPtIQRGFUI4yhvbH4JQfnroPwnSyG5z0HDutFYKqIbP5mSdtEFB+VzxvFtlWoWNtULdDA5hDVQGO4LSHrXdmsNop50MeGh83HxMrDo8Di1QXcW3VVqTyDLanKbdVCp3VFzuLIM8Ll4v0VkP8YwVHmXinkxKfTNalDz84eJCiXgUd8FRjKvKRnoTgDoiP5skofMsulhzcCytU+JVlSQdLt9RY9qBDofAvASxQDv4tsOKhJ3SM2RRpcgwBMrJqZYuygC/cUVSzv+OHFJJxtSvm8dg6brO8Sj1D/VXDYZW/4IGkkcaKLKrQc6T3ZaBXNiCkFJSvD8pu0K75If6HIXKQK7RWRGS2SjrT6zBjnkG+7sFgIOmvlD6WGV+ve/mR34mF2JmZrbrGRlVqesxnQaMyV2+ByY3iC57ZTOPe8pzm+4+ZI0V4lBZtA+mKGv6cq287OjJzMNsVrX68DGJ5ZRVl0ukA9toMFd5DW5QPyMzivpVSYhqziibOV/RRq5FeqvnUlEpcLmL3wrnK0r/jRMxYwrPbFD+MBdBftH+NffY4QQhpITtgx+eC931khuaITsWCHzu8pvILklD67pNCtQ8fivseiv5TPjndD32MEB22SpPOipIRlD//4nuPWt0hWo4OBXHAtpq0FHJdsZx0r3dB0q6xy4GstHQrgHt0L4CC7aMkTYtH03y288M4tga9g1H51ulNSAVFqyqpnw8/A1zaI6EEVs9/mqUeJ4UWO1cs9zRjnY8AQlVyDSV79a01uKIsjxMegAdu4vRmn7B95+Cs1MEYb5UlCyQGwGceMh8c9g8HNvnuNYu1DgzeVFc0aQPH77Z8mHyUVdto7Qja3wO0a4QBXtU/oV0qdduqpyMdrgv9mhhxHkFSNAER/YrjNVWdJ5npsY+x+wQxkOW5vvpPsYtFfGv3qBpFLJjBoClHLbyL6GVVqkpugXQxeryuScaKuNB/6+Oq2TFDT/Yx4HfvpEZa8fL2gFlQIeSwiPfOx6nkVnXyjnYB65dkFlzU6Zz39fZfv0UD3rCWrPXsnOdDuloGL2MIYWVzEZaDtJzvEbcYAQ==",
+    "type": "signature_delta"
+   },
+   "index": 0,
+   "type": "content_block_delta"
+  },
+  {
+   "index": 0,
+   "type": "content_block_stop"
+  },
+  {
+   "content_block": {
+    "caller": {
+     "type": "direct"
+    },
+    "id": "toolu_0192GUdEPUFgLej4k36XwgZC",
+    "input": {},
+    "name": "find_slots",
+    "toolset_name": null,
+    "type": "tool_use"
+   },
+   "index": 1,
+   "type": "content_block_start"
+  },
+  {
+   "delta": {
+    "partial_json": "",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "{\"reaso",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "n\": \"se",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "vere he",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "adaches",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "\"",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": ", \"any_",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "time\": ",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "true",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": ", \"visi",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "t_mode\"",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": ": \"eith",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "partial_json": "er\"}",
+    "type": "input_json_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "index": 1,
+   "type": "content_block_stop"
+  },
+  {
+   "delta": {
+    "container": null,
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null
+   },
+   "type": "message_delta",
+   "usage": {
+    "cache_creation_input_tokens": 339,
+    "cache_read_input_tokens": 6236,
+    "input_tokens": 4,
+    "output_tokens": 224,
+    "output_tokens_details": {
+     "thinking_tokens": 122
+    },
+    "server_tool_use": null
+   }
+  },
+  {
+   "type": "message_stop"
+  }
+ ],
+ "stream": true
+}

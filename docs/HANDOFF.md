@@ -165,9 +165,26 @@ Defaults button** on Config › Hospital (HOSPITAL-CONFIG.md §9: the shipped De
 a saved version has none; the cause of the new patient's "office visit", Main Street's missing
 address and Jordan's missing usual place) and **N2, each search starts at Option 1**
 (CALL-FLOW.md; `task.schedule`'s words changed, a draft). Desk tests: PRE-LIVE-VERIFICATIONS.md
-§2, HOSPITAL-CONFIG.md §9.1. **Open, his step:** Test on Config › Agent. The tool list and the
-words changed, so the 15 kept scripts miss their replays (about 3¢) and `npm run check`'s agent
-tests, and so the pre-push hook, fail until they are recorded again.
+§2, HOSPITAL-CONFIG.md §9.1. The kept scripts were recorded again the same day (`ceae73e`), with
+the typed harness, not the Test button.
+
+**Built 2026-11-24, desk test open: three of the caller gaps of AGENT.md §4** (the owner's two
+forks and one check; AGENT.md §3, "The gaps of 2026-11-24").
+- **A medical question and a request in one caller line** get both in one turn:
+  `medical_question` takes `also_asked`; with it the line is a statement
+  (`line.medical_question_then`) and the model goes on (`note.after_medical`). 5 of 5 live draws.
+- **Off-topic is a tool with a fixed line:** `off_topic`, `line.off_topic`. Each use is a tool
+  call in the record.
+- **A time or a day of the month said in words** is in the invented-value check (`call.py ›
+  _worded`).
+- 16 kept scripts now (`medical_with_request.txt` is new), all recorded again; 159 prompt
+  sections. **His to edit:** the words of `line.off_topic`, `line.medical_question_then`,
+  `note.after_medical`, `tool.off_topic`, `arg.medical_question.also_asked` and the two changed
+  rules in `role` (drafts). **His step:** restart `npm run dev` (ehr's section list changed),
+  then Test on Config › Agent: it measures `tests/RECORDED-COSTS.json` again (the new script's
+  cost there is a copy of `medical_question`'s). Desk test: AGENT.md §3.
+- **Not changed, on the evidence:** words before a fixed-line tool stay checked, not held (his
+  fork C): 0 in 154 tool calls on record.
 
 **Built 2026-11-22, desk test passed 2026-11-23: Chat › Timeline, Rules › Booking, Org Chart gone** (the
 owner's forks that day). The Timeline tab is a waterfall per turn against the 800 ms target,

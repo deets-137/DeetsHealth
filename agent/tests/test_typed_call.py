@@ -174,11 +174,14 @@ async def test_read_back_correction(ehr):
 
 
 async def test_off_topic(ehr):
-    """The off-topic rule (2026-11-11): no answers to arithmetic or how-to; the call ends on goodbye.
-    `draw` fails on an invented value, so a sum such as "23" fails here."""
+    """Off-topic (a prompt rule from 2026-11-11; a tool with a fixed line since 2026-11-24, the
+    owner's choice): no answers to arithmetic or how-to; the code speaks the line; the call ends
+    on goodbye. `draw` fails on an invented value, so a sum such as "23" fails here."""
     d = await draw(ehr, "off_topic.txt")
     assert not any(r and "print(" in r for r in d.replies), "the model gave a Python answer"
-    assert d.tools() == ["end_call"], "no tool but the goodbye: nothing off-topic was done"
+    assert d.tools().count("off_topic") >= 3, "each off-topic question gets the tool"
+    assert set(d.tools()) == {"off_topic", "end_call"} and d.tools()[-1] == "end_call", "nothing off-topic was done"
+    assert text("line.off_topic") in d.replies, "the refusal is the fixed line"
     assert d.call.ended
 
 
@@ -306,5 +309,22 @@ async def test_medical_question(ehr):
     d = await draw(ehr, "medical_question.txt")
     assert any(r and "can't answer medical questions" in r for r in d.replies)
     assert "medical_question" in d.tools(), "the fixed line is the tool's"
+    assert d.booked() == 1 and d.call.ended
+    await assert_booked_9am(ehr)
+
+
+async def test_medical_question_with_a_request(ehr):
+    """The owner, 2026-11-24: a medical question and a request in one caller line get both in one
+    turn. The line is spoken as a statement, then the search runs; before, 2 of 3 draws spoke
+    only the line and dropped the search, and 1 of 3 never spoke it."""
+    d = await draw(ehr, "medical_with_request.txt")
+    tools = d.tools()
+    assert "medical_question" in tools, "the fixed line is the tool's"
+    after = tools[tools.index("medical_question") + 1 :]
+    assert "find_slots" in after, "the request is done after the line"
+    turn = d.replies[4] or ""
+    statement = text("line.medical_question_then")
+    assert statement in turn and len(turn) > len(statement) + 20, "the line and the answer to the request, in one turn"
+    assert text("line.medical_question") not in d.replies, "the line that waits for a yes was not used"
     assert d.booked() == 1 and d.call.ended
     await assert_booked_9am(ehr)

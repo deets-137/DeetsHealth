@@ -315,8 +315,8 @@ def test_the_agent_view_shows_the_file_without_a_store(client):
 
     assert (c["store"], c["versions"], c["version"]) == (False, [], None)
     assert c["values"] == c["active"] == prompts.load()
-    assert c["placeholders"]["line.booked"] == ["visit"] and len(c["placeholders"]) == 154
-    assert c["recordings"]["scripts"] == 15 and isinstance(c["recordings"]["match"], bool)
+    assert c["placeholders"]["line.booked"] == ["visit"] and len(c["placeholders"]) == 159
+    assert c["recordings"]["scripts"] == 16 and isinstance(c["recordings"]["match"], bool)
 
 
 def test_a_prompt_save_waits_for_ehr_and_needs_words(client):

@@ -1471,6 +1471,7 @@ const MARK_WORDS: Record<string, string> = {
   emergency: "911 line",
   safety_reminder: "Safety reminder",
   medical_question: "Medical question",
+  off_topic: "Off-topic",
   flag_for_staff: "Staff flag",
 };
 

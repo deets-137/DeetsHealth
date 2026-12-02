@@ -96,6 +96,8 @@ PLACEHOLDERS: dict[str, set[str]] = {
     "arg.flag_for_staff.summary": set(),
     "arg.flag_for_staff.evidence": set(),
     "tool.medical_question": set(),
+    "arg.medical_question.also_asked": set(),
+    "tool.off_topic": set(),
     "line.greeting": set(),
     "line.read_back": {"given", "family", "birth"},
     "line.ask_details": set(),
@@ -213,6 +215,11 @@ PLACEHOLDERS: dict[str, set[str]] = {
     # A staff summary that guessed a pronoun goes back once (FLAGS.md §3.2).
     "note.summary_pronoun": set(),
     "line.medical_question": set(),
+    # The medical line as a statement, for a caller line that also holds a request, and the
+    # note that sends the model on to that request (flow.py › medical_question_fn).
+    "line.medical_question_then": set(),
+    "note.after_medical": set(),
+    "line.off_topic": set(),
     "line.not_on_this_call": set(),
     "line.not_now": set(),
     "line.say_again": set(),

@@ -63,7 +63,7 @@ EHR_BINARY = Path(os.environ["DEETS_EHR_BIN"]) if os.environ.get("DEETS_EHR_BIN"
 CLOSING_TOOLS = frozenset({"end_call", "hand_off"})
 # Tools that speak a fixed line the model must not speak before (the role prompt says so). The
 # tests allow no words before any of them. `emergency` does not end the call.
-SILENT_TOOLS = CLOSING_TOOLS | {"emergency", "safety_reminder", "medical_question", "offer_staff"}
+SILENT_TOOLS = CLOSING_TOOLS | {"emergency", "safety_reminder", "medical_question", "offer_staff", "off_topic"}
 
 
 # ---- the language model (VOICE-VENDORS.md §10) ----

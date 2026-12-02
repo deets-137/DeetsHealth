@@ -8,6 +8,26 @@ updated: 2026-11-24
 
 One dated `##` per sitting, newest first. Never correct an old entry; correct HANDOFF.md.
 
+## 2026-11-24 (Windows, evening) — the kept scripts recorded; three caller gaps
+- His words: "feel free to record new ones"; then "Can we do the caller gaps now?"
+- The push of the demo's design was refused by the hook: 15 agent tests failed, since `b6ec044`
+  changed the prompt and recorded nothing. Recorded all 15 with the typed harness (89 new
+  replies), committed `ceae73e`, pushed: the hook's 12 steps passed.
+- The gaps of AGENT.md §4, tested before the forks: three live draws of a medical question with
+  a request in one line (2 spoke only the line and dropped the search; 1 never spoke it); 0
+  words-before-a-fixed-line-tool events in 154 tool calls on record.
+- His forks: both in one reply; off-topic as a tool with a fixed line.
+- Built: `medical_question`'s `also_asked`, `line.medical_question_then`, `note.after_medical`;
+  the `off_topic` tool and `line.off_topic`; times and days of the month in words in the
+  invented-value check. 159 prompt sections (prompts.py, ehr's `settings.rs`, GUIDE.md,
+  TOOLS.md), the console's tool label, a 16th kept script (`medical_with_request.txt`).
+- Checked: 5 of 5 live draws of the new script held; all 16 scripts recorded again; 276 agent
+  tests pass; ruff, `tsc`, ehr's settings tests. Not checked in a browser. About 10¢ of Claude in
+  all today.
+- Open, his: the draft words of the five new sections and two `role` rules; Test on Config ›
+  Agent after a restart of `npm run dev` (it measures the recorded costs again); the desk test
+  in AGENT.md §3.
+
 ## 2026-11-24 (Windows) — the public demo: the design, and Pipecat in a Python Worker
 - His words: "strip out a lot of the safety features, use cloudflare as our db provider and
   have essentially a functioning version of deetshealth at deets.solutions/health able to be

@@ -50,9 +50,10 @@ list). 13 sections hold variables; 65 hold none:
 | `line.visit_type` | `{visit_type}` |
 | `line.visit_reason` | `{reason}` |
 
-**Tools.** 16 tools. Seven are in every step (`call.py` › `global_functions`): `hand_off`,
-`offer_staff`, `end_call`, `emergency`, `safety_reminder`, `medical_question`,
-`flag_for_staff`. Nine are in some steps only:
+**Tools.** 19 tools (counted 2026-11-24, `flow.py › tool_steps`). Nine are in every step
+(`flow.py` › `global_functions`): `hand_off`, `offer_staff`, `end_call`, `emergency`,
+`safety_reminder`, `medical_question`, `off_topic`, `flag_for_staff`, `place_info`. Ten are in
+some steps only (the table below is of 2026-11-16; `flow.py` is the list):
 
 | Step | Its own tools |
 |---|---|

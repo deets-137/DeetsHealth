@@ -68,3 +68,22 @@ def test_invented_values():
     sources = ["Option 1: Monday, November 2, at 9 AM", "Jordan Ellis, March 12, 1984"]
     assert invented_values("Option 1 is on Monday.", sources) == []
     assert invented_values("I can also do Tuesday at 3:30.", sources) == ["3:30", "Tuesday"]
+
+
+def test_invented_values_said_in_words():
+    """A time or a day of the month in words counts by its value (AGENT.md §4's gap until
+    2026-11-24). A bare number word is not a value."""
+    sources = ["Option 1: Monday, November 2, at 9 AM, for 20 minutes. Option 2: at 2:30 PM", "Any day works"]
+    # Given to the model in digits, said back in words: not invented.
+    for said in ("I have nine a.m. for you.", "Half past two works.", "Two thirty p.m. on Monday.", "On November second."):
+        assert invented_values(said, sources) == [], said
+    # No one gave these.
+    assert invented_values("How about three thirty?", sources) == ["three thirty"]
+    assert invented_values("A quarter to three is open.", sources) == ["quarter to three"]
+    assert invented_values("See you on November third.", sources) == ["November third"]
+    assert invented_values("See you at noon.", sources) == ["noon"]
+    # Not times.
+    for said in ("Which one would you like, option one or the first one?", "Two twenty-minute visits."):
+        assert invented_values(said, sources) == [], said
+    # The caller's own words are a source too.
+    assert invented_values("Three thirty it is.", [*sources, "how about three thirty"]) == []

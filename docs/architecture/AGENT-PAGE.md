@@ -174,7 +174,9 @@ What the caller hears  4                       └
 | `line.emergency_reminder` | 911 reminder | safety_reminder | The caller has heard the full 911 line already. |
 | `note.after_reminder` | After the 911 reminder | safety_reminder | Sent to the model after the reminder. Never heard. |
 | `tool.medical_question` | Medical question | — | The model calls it when the caller asks for medical advice. |
-| `line.medical_question` | Cannot answer medical questions | medical_question | Every time the tool is called. |
+| `line.medical_question` | Cannot answer medical questions | medical_question | The tool is called for a medical question that stands alone. |
+| `arg.medical_question.also_asked`, `line.medical_question_then`, `note.after_medical` | (2026-11-24) the field, the line as a statement, the note | medical_question | The caller asked a medical question and for something else in one line. |
+| `tool.off_topic`, `line.off_topic` | (2026-11-24) Off-topic | off_topic | The caller asks for something that is not about a visit. |
 | `tool.flag_for_staff` | Flag for a nurse | — | The model calls it to mark the call for staff. Silent to the caller. |
 | `arg.flag_for_staff.kind` | Kind of flag | flag_for_staff | The model chooses a kind. |
 | `arg.flag_for_staff.summary` | Summary for the nurse | flag_for_staff | The model writes it for staff. |

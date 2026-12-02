@@ -105,11 +105,66 @@ _MONTHS_DAYS = ["january", "february", "march", "april", "may", "june", "july", 
 _VALUE = re.compile(r"\d+(?::\d+)?|\b(?:" + "|".join(_MONTHS_DAYS) + r")\b", re.IGNORECASE)
 
 
+# A time or a day of the month said in words ("three thirty", "half past nine", "November
+# second"): AGENT.md §4's gap until 2026-11-24. Only these shapes: a bare number word is not a
+# value ("which one", "option one", "the first one").
+_HOURS = {w: i for i, w in enumerate(
+    ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], 1)}
+# Not "ten", "twenty", "forty" or "fifty": "two twenty-minute visits" is not a time.
+_MINUTES = {"o'clock": "", "oh five": ":05", "fifteen": ":15", "thirty": ":30", "forty-five": ":45",
+            "forty five": ":45"}
+_ORDINALS = {w: i for i, w in enumerate(
+    ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh",
+     "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth",
+     "twentieth", "twenty-first", "twenty-second", "twenty-third", "twenty-fourth", "twenty-fifth", "twenty-sixth",
+     "twenty-seventh", "twenty-eighth", "twenty-ninth", "thirtieth", "thirty-first"], 1)}
+_HOUR = "|".join(_HOURS)
+_MINUTE = "|".join(sorted((re.escape(m) for m in _MINUTES), key=len, reverse=True))
+_ORDINAL = "|".join(sorted(_ORDINALS, key=len, reverse=True))
+_MONTH = "|".join(_MONTHS_DAYS[:12])
+_AM_PM = r"(?:a\.?\s?m\.?|p\.?\s?m\.?)(?![a-z])"
+_WORDED = re.compile(
+    rf"\b(?P<past>half|quarter)\s+(?P<dir>past|to)\s+(?P<ph>{_HOUR})\b"
+    rf"|\b(?P<h>{_HOUR})\s+(?P<m>{_MINUTE})\b"
+    rf"|\b(?P<ah>{_HOUR})\s+{_AM_PM}"
+    rf"|\b(?:{_MONTH})\s+(?:the\s+)?(?P<d1>{_ORDINAL})\b"
+    rf"|\bthe\s+(?P<d2>{_ORDINAL})\s+of\s+(?:{_MONTH})\b"
+    r"|\b(?P<noon>noon|midnight)\b",
+    re.IGNORECASE,
+)
+
+
+def _worded(text: str) -> list[tuple[str, str]]:
+    """Each time or day of the month said in words in `text`: (the words, the value in digits)."""
+    out = []
+    for m in _WORDED.finditer(text):
+        g = {k: v.lower() for k, v in m.groupdict().items() if v}
+        if "past" in g:
+            hour = _HOURS[g["ph"]]
+            if g["dir"] == "to":
+                hour = 12 if hour == 1 else hour - 1
+            minutes = ":30" if g["past"] == "half" else (":15" if g["dir"] == "past" else ":45")
+            value = f"{hour}{minutes}"
+        elif "h" in g:
+            value = f"{_HOURS[g['h']]}{_MINUTES[' '.join(g['m'].split())]}"
+        elif "ah" in g:
+            value = str(_HOURS[g["ah"]])
+        elif "noon" in g:
+            value = "12"
+        else:
+            value = str(_ORDINALS[g.get("d1") or g["d2"]])
+        out.append((" ".join(m.group(0).split()), value))
+    return out
+
+
 def invented_values(said: str, sources: list[str]) -> list[str]:
-    """The numbers, times, months and days in `said` that appear in none of `sources`."""
+    """The numbers, times, months and days in `said` that appear in none of `sources`. A time or
+    a day of the month said in words counts by its value: "three thirty" is 3:30."""
     known = {m.group(0).lower() for s in sources for m in _VALUE.finditer(s)}
+    known |= {value for s in sources for _, value in _worded(s)}
     found = [m.group(0) for m in _VALUE.finditer(said)]
-    return sorted({v for v in found if v.lower() not in known})
+    worded = [words for words, value in _worded(said) if value not in known]
+    return sorted({v for v in found if v.lower() not in known} | set(worded))
 
 
 def _plain(text: str) -> str:

@@ -163,6 +163,8 @@ pub const PROMPT: &[Setting] = &[
     p("arg.hand_off.evidence", &[]),
     p("tool.emergency", &[]),
     p("tool.medical_question", &[]),
+    p("arg.medical_question.also_asked", &[]),
+    p("tool.off_topic", &[]),
     p("line.greeting", &[]),
     p("line.read_back", &["birth", "family", "given"]),
     p("line.ask_details", &[]),
@@ -257,6 +259,9 @@ pub const PROMPT: &[Setting] = &[
     p("line.emergency_reminder", &[]),
     p("line.emergency", &[]),
     p("line.medical_question", &[]),
+    p("line.medical_question_then", &[]),
+    p("note.after_medical", &[]),
+    p("line.off_topic", &[]),
     p("line.not_on_this_call", &[]),
     p("line.not_now", &[]),
     p("line.one_moment", &[]),
@@ -979,7 +984,7 @@ mod tests {
                 (s.key.to_string(), json!(format!("Words {words}.")).to_string())
             })
             .collect();
-        assert_eq!(check(PROMPT, &set).unwrap().len(), 154);
+        assert_eq!(check(PROMPT, &set).unwrap().len(), 159);
 
         let with = |key: &str, text: &str| {
             let mut s = set.clone();

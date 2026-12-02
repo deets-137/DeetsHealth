@@ -1,0 +1,139 @@
+{
+ "events": [
+  {
+   "message": {
+    "container": null,
+    "content": [],
+    "diagnostics": null,
+    "id": "msg_011ChNiXxCMk1iPd8bfULoon",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 7086
+     },
+     "cache_creation_input_tokens": 7086,
+     "cache_read_input_tokens": 0,
+     "inference_geo": "us",
+     "input_tokens": 4,
+     "output_tokens": 8,
+     "output_tokens_details": null,
+     "server_tool_use": null,
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   },
+   "type": "message_start"
+  },
+  {
+   "content_block": {
+    "signature": "",
+    "thinking": "",
+    "type": "thinking"
+   },
+   "index": 0,
+   "type": "content_block_start"
+  },
+  {
+   "delta": {
+    "thinking": "",
+    "type": "thinking_delta"
+   },
+   "index": 0,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "signature": "CAQS6QkKEAgUGAI4AUIIdGhpbmtpbmcSDEdNi90HYqvvovEkrBoMP6eA7orf4M9DgxCFIjAhH9UERQtlJrk3Cms/XQXIofbvpFfYWQUisScBOY/j+Q4Xu4NtpTfqzfg7HWcXMTkqhgnXvi6DIKw6setRBJwsNyFbEr/tPR4s3yKQU/zjNjq7WBjRnF5vR2hBofnq8ETVIdGSa6t/BLrpqY2ebvgZUHeaUFWVTc79G2Adqmun9FtoqgpgpLIJYsna8COzIWoI3qfeghWl+3jG5nIf/4AQjxsisGC0Qs32AIUWgHdq+Ha+1VV8qt1MZ9ZZXiBy5D3TDP0zfKA6/h/3s6DGUYkSn1DJeKtRF7KeyeT9L2ixY1XJqiRVTeHBcQkMLiy1z4QhD5YXpFO3paoVwdimD8uHxp4AFIJgBzwwPK+Q3Ekxl7rW9SiVQKx9zg50bsllgEDLs25EwH0LkLGPE1FeojbExfGk6wAz7xCRiUPJgXvg2fyX0o7YVancKkDa2TySh3lDRB1k1oEkyxe5d7AcYLSongagPWGLEPP4WCg2Kk1pyshmSXq2ydVgAfdKqrEpThy9bqCJ2tb5JMgYcStSsKnBg3ZITgzimUv6R548dwZxP3usKazQc9iKVVo465rNjqoQeovZJhFS3h9snMU+Ru2/mFjXdnI4BeZaUclwMVubwk4YaTwg8rM0Y5yIKHXYOZpSU+/bOGpKGPJggmHiX35LgnqpCv09q2zqe3thqdEBkS22+kTdNjRi1gJkdA2l21lR7qQ+WT9UJ6EZMkHK9riwl+jgUdzpHnHjNJtLlLLYQt5JGPadbkhh+At+9cmJU+DcMGVcuqFqRtD3OqisE7aO6rZCl1ffivvgSSCJVRmvX2nQqQIikqajF9dVrUOVqJsDjai7msxcb2Xvm0Bik0NO0YcWWUIgCf1/HcZQS3J1d3E6vIuEzLoWjiT3kcDAoTdvqjfh/BUOSkFv5lGfFlGuTjeRVFWKUAtZaI6XNNKI1XVpI+I8ZrGOcl8Q3qqOfEMvgNX0G5GMAvKywtSiZJgByOrJw8oCmyiahgwZ7ciLdJyvP8B9knG0HADVH4BFpSPbPl/kRTVK1LlIneH+2datntbTvzrItJAukZzgkG5sbRGPTjdoj+7ZMGFtyXCIyU5okwXikowrsO0dIbkUgSPQQUbzdYM3aPnB8nckf1ic79xFKcCFSSi54b4Gf7/NotdRFKYBxqeZ0TIsHZIlwNTEKj0yuy2HD2dS+N+iA9y3V0gQ9lb2U7gyPZBEfyCKBq6cNeAFHE1mrXvHXvtrpInhH4y3CBQQiv5BQbUFG7E5Jox+dqj/yEvND9QYbwMGzzXbx+u3ZzeNk+jmytvDZypH9OsievgQeBXvGmivh/L3AVi1BH4jPiI5QRVfDqUYTGgU+9ZLAEpgpgWg9XgyreT5L9u/cy/j7R9LQjIHojlkHlucbHEVVw8GY99IXJfb2VGiTliNSlvqUzcKGWG2uCgBJ+kltXmDQSFLLD6c0BfFaPFTyXDMoYsTpGaXuIdv0O0wyDdj7hOiU2ROMOmvqy3hQWdBBbZQVVn7mQOMUvS+VT0LtaDt/zPdk3VgaitTOW8u5B38rGNtbX7v1ZQeb2s983T9MycU5iIMwucNIND2hdfXw1c4zKCkUnzrB37+XFXSPOmXbH62RHsYAQ==",
+    "type": "signature_delta"
+   },
+   "index": 0,
+   "type": "content_block_delta"
+  },
+  {
+   "index": 0,
+   "type": "content_block_stop"
+  },
+  {
+   "content_block": {
+    "citations": null,
+    "text": "",
+    "type": "text"
+   },
+   "index": 1,
+   "type": "content_block_start"
+  },
+  {
+   "delta": {
+    "text": "Which time would",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " you like:",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " option",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " 1, option 2, or",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " option 3?",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "index": 1,
+   "type": "content_block_stop"
+  },
+  {
+   "delta": {
+    "container": null,
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null
+   },
+   "type": "message_delta",
+   "usage": {
+    "cache_creation_input_tokens": 7086,
+    "cache_read_input_tokens": 0,
+    "input_tokens": 4,
+    "output_tokens": 184,
+    "output_tokens_details": {
+     "thinking_tokens": 162
+    },
+    "server_tool_use": null
+   }
+  },
+  {
+   "type": "message_stop"
+  }
+ ],
+ "stream": true
+}

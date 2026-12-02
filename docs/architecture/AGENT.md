@@ -226,6 +226,34 @@ for something the agent cannot do: the offer of a person, a "no", and the call g
   logic only. `prompts.py` loads the file at start-up and stops with a message on a missing or
   unknown section or a wrong placeholder (`test_prompts.py`). An edit changes the prompt, so the
   kept scripts must be recorded again (a cent or so); the replay tests then show what changed.
+- **The gaps of 2026-11-24** (the owner: "Can we do the caller gaps now?"; his two forks, both
+  the first option). Tested first: three live draws of a caller line with a medical question and
+  a request; the words-before-tool events in every record on disk.
+  - **A medical question and a request in one line: both in one reply.** Before, 2 of 3 draws
+    spoke only the medical line and dropped the search, and 1 of 3 never spoke it.
+    `medical_question` now takes `also_asked`. With it true the code speaks the line as a
+    statement (`line.medical_question_then`) and sends `note.after_medical`, so the model goes on
+    to the request in the same turn, as after the 911 reminder. The `role` rule changed from "do
+    that first" (2026-11-11, below) to this. 5 of 5 live draws held. Test:
+    `medical_with_request`.
+  - **Off-topic: a tool with a fixed line** (`off_topic`, `line.off_topic`), as for a medical
+    question. The prompt rule that let the model refuse in its own words is gone. Each use is a
+    tool call in the record. Test: `off_topic`.
+  - **A time or a day of the month said in words** ("three thirty", "half past two", "November
+    third", "noon") counts in the invented-value check by its value (`call.py › _worded`). A bare
+    number word does not ("option one"). No prompt word changed for it. Test: `test_screen.py`.
+  - **Words before a fixed-line tool: no change.** Fork C stands (above): 0 such events in 154
+    tool calls on record (the 9 records in `agent/calls/` and that day's 15 recordings).
+  - **Decided inside his choices** (for his review): the draft words of the five new sections
+    and of the two changed `role` rules; `also_asked` is a required true or false; `off_topic` is
+    a tool of every step and one the model says nothing with (`config.SILENT_TOOLS`); the minute
+    words the check reads ("fifteen", "thirty", "forty-five", "o'clock"; not "twenty", which reads
+    as a count).
+  - **Desk test:** `npm run dev` (after a restart), a typed call on Local as Jordan Ellis. After
+    the code, type a medical question and a request in one line: the reply is the medical line
+    and then the times, with no question between them. Type a medical question alone: the line
+    ends in its question. Type "17+6?": the off-topic line, word for word, and the Tools panel
+    shows `off_topic`.
 - **Worry is not a medical question** (2026-11-11). "I'm safe, I'm just worried. Please book
   option 1." got `medical_question` and no booking. The rule now says worry alone is not a
   medical question, and a request in the same sentence is done first with its own tool.
@@ -269,14 +297,15 @@ for something the agent cannot do: the offer of a person, a "no", and the call g
   the model's `emergency` tool covers the rest. It reads English text only; another language
   needs its own list. It fires once per call (§3).
 - **The model decides what is a medical question.** The fixed line is in code (§3); the choice
-  to use it is the model's. A medical question asked together with a booking request ("What's
-  wrong with me? Can I come in soon?") got `find_slots` first and the medical line a turn late
-  (2026-11-11). The kept script asks the two apart.
-- **Off-topic questions: held by the prompt only** (2026-11-11: "2+2", "7 factorial"). Cheap,
-  and it carries no record.
+  to use it is the model's. A medical question asked together with a request now gets both in
+  one turn (§3, "The gaps of 2026-11-24"); whether a line holds a medical question at all is
+  still the model's call.
+- **Off-topic: the choice is the model's.** The refusal is a fixed line since 2026-11-24 (§3);
+  the model still decides what is off-topic.
 - **The model's own words: values checked, wording not.** The invented-value check (§3) finds
   a number, month or day that no one gave the model, in the record and in the tests; it does
-  not stop a live caller hearing it. A value said in words ("three thirty") is not caught.
+  not stop a live caller hearing it. Since 2026-11-24 it reads a time or a day of the month
+  said in words; a number said in words alone ("twenty minutes") is still not caught.
 - **The name guard checks words, and spelled letters.** On a voice call it compares the model's
   names with the speech-to-text words, so a name the transcriber spells one way passes only if
   the model spells it the same way, or the caller spelled it out (2026-11-16). ehr's match still

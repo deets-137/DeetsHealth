@@ -134,9 +134,15 @@ record: none
 lines: line.emergency, line.emergency_reminder
 
 ## medical_question
-Tells the caller that the agent cannot answer medical questions, and what to do.
+Tells the caller that the agent cannot answer medical questions, and what to do. When the caller
+asked for something else in the same line, the agent goes on to it in the same turn.
 record: none
-lines: line.medical_question
+lines: line.medical_question, line.medical_question_then
+
+## off_topic
+Tells the caller that the agent can only help with this clinic's visits.
+record: none
+lines: line.off_topic
 
 ## place_info
 Tells the caller where a place is, its phone number and its hours, from the hospital's lists on

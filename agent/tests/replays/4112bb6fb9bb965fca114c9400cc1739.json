@@ -1,0 +1,155 @@
+{
+ "events": [
+  {
+   "message": {
+    "container": null,
+    "content": [],
+    "diagnostics": null,
+    "id": "msg_011ChNitsGHQ3THwoLvxhRed",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": null,
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+     "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 306
+     },
+     "cache_creation_input_tokens": 306,
+     "cache_read_input_tokens": 3619,
+     "inference_geo": "us",
+     "input_tokens": 4,
+     "output_tokens": 7,
+     "output_tokens_details": null,
+     "server_tool_use": null,
+     "service_tier": "standard",
+     "speed": "standard"
+    }
+   },
+   "type": "message_start"
+  },
+  {
+   "content_block": {
+    "signature": "",
+    "thinking": "",
+    "type": "thinking"
+   },
+   "index": 0,
+   "type": "content_block_start"
+  },
+  {
+   "delta": {
+    "thinking": "",
+    "type": "thinking_delta"
+   },
+   "index": 0,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "signature": "CAQSvQYKEAgUGAI4AUIIdGhpbmtpbmcSDMqRS81AF77CohSzAhoMJmu7tq4ISZWiSBv1IjAmzeh3kwjOJiLX+bY/l6D1ZA9KArTbOl8DCnhoNChVVZlLvGfhCNA9LDBbGOg2C6gq2gXx+uEc8VcDgt5HYPdpCdTwUP/JN3CWc7vXqVVjeB5sstH+o7y24AdSUA9UCJUOwHMLOpVq2xLaPGqrBBSyqTPMB7oHUsUo7xDhfuSlB95QxZPsQ7LsPi2dvx+wMe2ICiF9LQXiFd+D9SITmzbP7zuUcYPGOT89QgW+k1nfkAFFw5FtuTYWS0szDq//RVzJpLcmtwloNfIQUnI+xIGjuC1/M/HhdULusrBIRVDI4RgA0QXboTBbCZKQ6kj+oHQFe8RUnRWmlJjG8PX3h91x9qgixJIMKOREmc0D4vJyuWpn87+uvsKaeYs37OzXSHhZCbArV298/toSoNXSVJXj2dNfQWfbn/Uf7t0EN4hla40xmONcYsKCyjYR/4fBaY4t1oECPTH4NIdbQXnVNbgPVndT6ygTLmTT0gxWUB40jwegkL9D+P5P2CjWOtmgien4GFAJqn/BnC31pajz3DJ7nAYSae6iS6XHdPqD8sTiuY+/QmRiYdzz3fWHU7kTB6Q2QXMfgbgDC4A1rvsNQ0dBqIaMHqYuGyemTNVa0ClQQvCy7FOdWcceuyxmsFIxp97eiTIhe3M2B+kxme9j+zQlV9JMWsknJTeaxMhA16tvEQeoLphaBkFi13BG296/kxcR4Jj3v6My9ljQv3KqTS4YVH9djf8DGcC92XTjJdhCZrwLu2KxCQQQfZ6FkNr19q98fJfBbzYG1/W6XRY1osxDZ/88mn6eAZZdJiN7/FJ0iKvHFKuhO1bs9qwavVocAQQBMyUclivIt/d/v9zZSuCNfRM4h9cQIN+q+iJnfH0HXr/dTB0e22zEYNP13ndYF8Fw7AynhZCcU7rBGVPYTVRfjgkpE71FfBKk4kDvErxztznYl8MQHFstpyjQHXomFQ8cPVdb1+gr44du4rE7Fl2tq14eC9U5a84OL6kxhgYPI/b//HeuRPTdJnO1KNOU/PC7AZ5SMOUh/hKSaD2JGAE=",
+    "type": "signature_delta"
+   },
+   "index": 0,
+   "type": "content_block_delta"
+  },
+  {
+   "index": 0,
+   "type": "content_block_stop"
+  },
+  {
+   "content_block": {
+    "citations": null,
+    "text": "",
+    "type": "text"
+   },
+   "index": 1,
+   "type": "content_block_start"
+  },
+  {
+   "delta": {
+    "text": "Th",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": "an",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": "ks, Casey. To",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " book your",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " visit, I need your date",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " of birth,",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "delta": {
+    "text": " please.",
+    "type": "text_delta"
+   },
+   "index": 1,
+   "type": "content_block_delta"
+  },
+  {
+   "index": 1,
+   "type": "content_block_stop"
+  },
+  {
+   "delta": {
+    "container": null,
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null
+   },
+   "type": "message_delta",
+   "usage": {
+    "cache_creation_input_tokens": 306,
+    "cache_read_input_tokens": 3619,
+    "input_tokens": 4,
+    "output_tokens": 111,
+    "output_tokens_details": {
+     "thinking_tokens": 84
+    },
+    "server_tool_use": null
+   }
+  },
+  {
+   "type": "message_stop"
+  }
+ ],
+ "stream": true
+}

@@ -390,6 +390,7 @@ NOTE_TOOL = {
     "note.after_offer_instructions": "find_visit",
     "note.after_which_visit": "find_visit",
     "note.after_reminder": "safety_reminder",
+    "note.after_medical": "medical_question",
     "note.after_verified": "check_code",
     "note.after_flag": "flag_for_staff",
     "note.after_ask_reason": "find_slots",
@@ -677,6 +678,7 @@ class CallFlow:
             self.emergency_fn(),
             self.safety_reminder_fn(),
             self.medical_question_fn(),
+            self.off_topic_fn(),
             self.flag_for_staff_fn(),
             self.place_info_fn(),
         ]
@@ -839,11 +841,32 @@ class CallFlow:
         # own reaches a patient. A tool, so the hospital can set the words and what follows (a
         # nurse line) later (FUTURE-SETTINGS.md §2). It ends in a question, like every fixed line:
         # a statement let the model speak next, and it said the line again (2026-11-11).
+        #
+        # A caller line that holds a medical question and a request ("What's wrong with me? Can
+        # I come in soon?") gets both in one turn (the owner, 2026-11-24): the line as a
+        # statement, then the model goes on to the request, as after the 911 reminder. Before,
+        # 2 of 3 draws spoke only the line and dropped the search, and 1 of 3 never spoke it.
         async def handler(args, flow_manager: FlowManager):
+            if args.get("also_asked") is True:
+                logger.info("medical question line spoken, with a request to go on to")
+                return await self._say(
+                    flow_manager, text("line.medical_question_then"), next_step=text("note.after_medical")
+                )
             logger.info("medical question line spoken")
             return await self._say(flow_manager, text("line.medical_question"))
 
-        return _tool("medical_question", handler)
+        return _tool("medical_question", handler, {"also_asked": ""}, types={"also_asked": "boolean"})
+
+    def off_topic_fn(self) -> FlowsFunctionSchema:
+        # The owner, 2026-11-24: a tool with a fixed line, as for a medical question. Until then
+        # one prompt rule held it, the refusal's words were the model's ("17 plus 6 is 23", then
+        # a sum in part), and the record held nothing. Each use is a tool call in the record, so
+        # Analytics can count them; the line is a hospital setting later.
+        async def handler(args, flow_manager: FlowManager):
+            logger.info("off-topic line spoken")
+            return await self._say(flow_manager, text("line.off_topic"))
+
+        return _tool("off_topic", handler)
 
     def emergency_fn(self) -> FlowsFunctionSchema:
         # The owner's option A (2026-11-11): the 911 line is fixed, and the call stays open, so a
