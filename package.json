@@ -20,7 +20,11 @@
     "db:status": "node scripts/postgres.mjs status",
     "db:ingest": "node scripts/postgres.mjs ingest",
     "db:test": "node scripts/postgres.mjs test",
-    "env:check": "node scripts/env-check.mjs"
+    "env:check": "node scripts/env-check.mjs",
+    "shell:fixtures": "node scripts/shell-fixtures.mjs",
+    "shell:build": "tsc -p console/demo && vite build console --config console/vite.shell.config.ts",
+    "shell:dev": "vite console --config console/vite.shell.config.ts",
+    "shell:publish": "node scripts/shell-publish.mjs"
   },
   "devDependencies": {
     "typescript": "~5.6.2",

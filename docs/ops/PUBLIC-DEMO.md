@@ -1,7 +1,7 @@
 ---
 status: designed
 desk_test: none
-sources: [docs/architecture/images/health-demo-layout-2026-11-24.webp, agent/deets_agent/flow.py, agent/deets_agent/call.py, agent/deets_agent/llm.py, agent/deets_agent/prompts.py, agent/deets_agent/screen.py, agent/deets_agent/dev_server.py, agent/deets_agent/ehr_client.py, ehr/src/service.rs, ehr/src/store.rs, ehr/src/seal_key.rs, ehr/src/access.rs, ehr/src/audit.rs, ehr/migrations/0010_data_classes.sql, console/src/agent/api.ts, console/vite.config.ts, docs/ops/pipecat-worker-test/src/entry.py]
+sources: [docs/architecture/images/health-demo-layout-2026-11-24.webp, agent/deets_agent/flow.py, agent/deets_agent/call.py, agent/deets_agent/llm.py, agent/deets_agent/prompts.py, agent/deets_agent/screen.py, agent/deets_agent/dev_server.py, agent/deets_agent/ehr_client.py, ehr/src/service.rs, ehr/src/store.rs, ehr/src/seal_key.rs, ehr/src/access.rs, ehr/src/audit.rs, ehr/migrations/0010_data_classes.sql, console/src/agent/api.ts, console/vite.config.ts, docs/ops/pipecat-worker-test/src/entry.py, scripts/shell-fixtures.mjs, agent/scripts/shell_fixtures.py, console/demo/shim.ts, console/demo/handlers.ts, console/demo/store.ts, console/demo/call.ts, console/vite.shell.config.ts, scripts/shell-publish.mjs]
 updated: 2026-12-02
 ---
 # DeetsHealth — The public demo at deets.solutions/health
@@ -508,7 +508,7 @@ name that holds a space. The test ran from a folder at the drive's root.
   spend decision.
 
 ## 11. Stage 0: the shell
-> **Part:** designed · 2026-12-02
+> **Part:** built · 2026-12-02 (not published; §11.1 is the code where it differs)
 
 **The owner, 2026-12-02:** "Let's chat what it'd take to make DeetsHealth demo-able like
 DeetsMusic is, even if its just a UI shell", then "Stage 0 of it, can place it under
@@ -568,3 +568,40 @@ away:** the shim's handlers, when the Worker answers the same routes.
 **Desk test** (the owner's): open the page on a phone and a desktop; switch roles and see a
 wall refuse; save a Config page and see the new version; play a call in Demo; run a scripted
 call in Testing; read Audit Logs; press each greyed control.
+
+### 11.1 As built (2026-12-02)
+**Files.** No file in `console/src/` changed.
+| File | Job |
+|---|---|
+| `scripts/shell-fixtures.mjs` | `npm run shell:fixtures`: a throwaway database `deetshealth_shell` (made new each run, never the dev one), ehr built, the 16 kept scripts run by the typed harness in `replay` mode into a temporary folder and filed there, then the generator below. |
+| `agent/scripts/shell_fixtures.py` | The real dev server (`build_app`, its lifespan, a real ehr) over that store answers every GET the console makes; the answers go to `console/demo/fixtures/` (`api.json`, `needs.json` from `ROUTE_NEEDS`, `calls/<id>.json`). A made-up owner (`owner@shell.invalid`) is seeded in the throwaway store only, so ehr answers the reads that name a person; People and the audit trail are never taken. It refuses to write a fixture holding an email or a phone number outside 555 (separators or `+1`: a bare ten-digit run is an Epic id). |
+| `console/demo/shim.ts` | Wraps `fetch`, `WebSocket` and `EventSource` for the page's host and base + `agent/`; answers the text seat's `client-ready` with `bot-ready`; adds a list of the kept scripts to the label box beside Start. |
+| `console/demo/handlers.ts` | One handler per route of DEV-API.md §2; the walls from `needs.json`, refusing with the dev server's own 403 body and writing a `route.<method>` audit row. |
+| `console/demo/store.ts`, `cast.ts` | The visitor's versions, people, audit rows, annotations and calls in `localStorage` (`deets.health.shell`); the role from `deets.health.shell.role`, which the host page sets. Six made-up staff at example.com. |
+| `console/demo/call.ts` | The watch stream, and the scripted call: the script named in the label box (else `book_a_visit`) plays to each caller line; the console's input is filled with the next line; a finished call joins the catalog. |
+| `console/demo/words.ts` | The shell's own words (refusal reasons): drafts for the owner. |
+| `console/vite.shell.config.ts` | `npm run shell:build` (with `tsc -p console/demo`) and `shell:dev`. Base `/deetshealth/demo/app/`, out to `console/dist-shell/` (git-ignored). An absolute base, not `./`: `socketAt()` joins the host and `at()`. |
+| `scripts/shell-publish.mjs` | `npm run shell:publish`: build, copy to `../DeetsSolutions/deetshealth/demo/app/`. It never commits or pushes there. |
+
+**Where it differs from §11.**
+- Greyed controls: `/agent/health` answers `epic: false, voice: false`, so the console greys Epic
+  and Voice itself; Import from Epic, Record and test and pictures refuse with a line from
+  `words.ts`, which the console shows where it shows a refusal. No toast of the shell's own.
+- The generator checks emails and phone numbers, not names.
+- The host page's role picker stands in for the login; it reloads the frame on a change.
+
+**Checked 2026-12-02** (headless Edge on the site's dev server, `_headers` applied): every page
+of the nav loads with data; a scripted `book_a_visit` played all nine caller lines (38 lines on
+the canvas) and joined the catalog; a Hospital save as Deets made `12-02 | 1` by Guest Visitor;
+as Intern the nav shows Chat, Config, Rules, Analytics and Settings, and a Hospital save is
+refused 403 (Rules Edit) with its audit row. No console error from the app under its enforced
+policy; the only reports came from the site's dev-only `/__dev/glide.js`. Not checked: the look
+on a phone, Demo's playback by eye, each greyed control by hand.
+
+**Open.**
+- The words: `words.ts` here, and every `[ph]` line of the site page's `strings.js`.
+- The page is unlinked (`noindex`, not in the nav or the sitemap): its place is §10's.
+- Analytics shows $0 for every call (a replay spends nothing) and counts only the 16 recordings,
+  not the visitor's own calls; its dates are the day the fixtures were made.
+- The fixtures are made again by hand (`npm run shell:fixtures`) after a change to the prompt,
+  the Defaults or the kept scripts; nothing checks that they are current.

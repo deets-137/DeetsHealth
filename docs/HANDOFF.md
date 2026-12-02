@@ -2,7 +2,7 @@
 status: sop
 desk_test: none
 sources: []
-updated: 2026-11-24
+updated: 2026-12-02
 ---
 # DeetsHealth — Handoff
 
@@ -122,6 +122,13 @@ interface (VOICE-AGENT.md §7.2).
 **Every desk test below that said "open" is closed on the owner's word, 2026-11-22, not run.**
 The list, and the issues found that day, is [PRE-LIVE-VERIFICATIONS.md](PRE-LIVE-VERIFICATIONS.md):
 every row is run before going live. MIT license since 2026-11-22 (`LICENSE`).
+
+**Built 2026-12-02, not published: the shell, stage 0 of the public demo**
+([ops/PUBLIC-DEMO.md](ops/PUBLIC-DEMO.md) §11). The real console on fixtures in the visitor's
+browser, at `deets.solutions/deetshealth/demo/`. `npm run shell:fixtures` makes the fixtures,
+`npm run shell:publish` copies the build into `../DeetsSolutions` (that repo's branch
+`deetshealth-demo`, not pushed). Next: his visual pass on the site's dev server, his words
+(§11.1 Open), then his word to merge and push the site.
 
 **Designed 2026-11-24, not built: the public demo at `deets.solutions/health/`**
 ([ops/PUBLIC-DEMO.md](ops/PUBLIC-DEMO.md)). The build is five hand-overs, the first two with no

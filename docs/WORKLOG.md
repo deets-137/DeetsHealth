@@ -2,11 +2,25 @@
 status: sop
 desk_test: none
 sources: []
-updated: 2026-11-24
+updated: 2026-12-02
 ---
 # DeetsHealth — Work log
 
 One dated `##` per sitting, newest first. Never correct an old entry; correct HANDOFF.md.
+
+## 2026-12-02 (Windows) — the shell: stage 0 of the public demo
+- His words: "Let's chat what it'd take to make DeetsHealth demo-able like DeetsMusic is, even
+  if its just a UI shell"; then "Stage 0 of it, can place it under deetshealth/demo/"; then
+  "Test and commit them" (the 11-24 evening sitting's edits, never committed) and "Start the
+  build".
+- Committed the 11-24 caller gaps (`83323bc`) after the agent tests: 275 passed, and one failure
+  bound to the real date (Thanksgiving past), fixed in `1a34d6b`.
+- Built the shell (PUBLIC-DEMO.md §11.1): the fixture generator over a throwaway store, the shim
+  under `console/demo/`, the second Vite build, the publish script; and in DeetsSolutions the
+  host page `deetshealth/demo/` on branch `deetshealth-demo`.
+- Checked: `npm run check` (10 steps); headless on the site's dev server (§11.1). Not checked by
+  eye; not pushed in either repo.
+- Open, his: the visual pass, the words, the page's place in the site.
 
 ## 2026-11-24 (Windows, evening) — the kept scripts recorded; three caller gaps
 - His words: "feel free to record new ones"; then "Can we do the caller gaps now?"

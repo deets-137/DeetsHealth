@@ -1,0 +1,170 @@
+{
+ "DELETE /agent/people/{person_id}": [
+  "people",
+  "edit"
+ ],
+ "DELETE /agent/people/{person_id}/photo": [
+  "people",
+  "edit"
+ ],
+ "DELETE /agent/people/{person_id}/roles/{role_id}": [
+  "roles",
+  "edit"
+ ],
+ "GET /agent/anthropic": [
+  "vendors",
+  "view"
+ ],
+ "GET /agent/audit": [
+  "audit_logs",
+  "view"
+ ],
+ "GET /agent/audit/verify": [
+  "audit_logs",
+  "view"
+ ],
+ "GET /agent/build": null,
+ "GET /agent/calls/{call_id}": [
+  "testing",
+  "view"
+ ],
+ "GET /agent/catalog": [
+  "testing",
+  "view"
+ ],
+ "GET /agent/flags/{call_id}": [
+  "phi",
+  "view"
+ ],
+ "GET /agent/health": null,
+ "GET /agent/hospital": [
+  "rules",
+  "view"
+ ],
+ "GET /agent/ice": [
+  "testing",
+  "edit"
+ ],
+ "GET /agent/latency": [
+  "analytics",
+  "view"
+ ],
+ "GET /agent/logs": [
+  "analytics",
+  "view"
+ ],
+ "GET /agent/me": null,
+ "GET /agent/people": [
+  "people",
+  "view"
+ ],
+ "GET /agent/people/{person_id}/photo": [
+  "people",
+  "view"
+ ],
+ "GET /agent/prompt": [
+  "agent",
+  "view"
+ ],
+ "GET /agent/resources": [
+  "analytics",
+  "view"
+ ],
+ "GET /agent/roles": [
+  "roles",
+  "view"
+ ],
+ "GET /agent/sandbox": [
+  "testing",
+  "edit"
+ ],
+ "GET /agent/stats": [
+  "analytics",
+  "view"
+ ],
+ "GET /agent/system": [
+  "agent",
+  "view"
+ ],
+ "GET /agent/voice/settings": [
+  "vendors",
+  "view"
+ ],
+ "GET /agent/voice/voices": [
+  "vendors",
+  "view"
+ ],
+ "GET /demo": null,
+ "GET /demo/{path:path}": null,
+ "PATCH /agent/people/{person_id}": [
+  "people",
+  "edit"
+ ],
+ "POST /2010-04-01/Accounts/{account}/Messages.json": "twilio",
+ "POST /agent/annotations": [
+  "testing",
+  "edit"
+ ],
+ "POST /agent/anthropic": [
+  "vendors",
+  "edit"
+ ],
+ "POST /agent/csp-report": null,
+ "POST /agent/hospital": [
+  "rules",
+  "edit"
+ ],
+ "POST /agent/hospital/import-places": [
+  "rules",
+  "edit"
+ ],
+ "POST /agent/log": null,
+ "POST /agent/people": [
+  "people",
+  "edit"
+ ],
+ "POST /agent/people/{person_id}/roles/{role_id}": [
+  "roles",
+  "edit"
+ ],
+ "POST /agent/prompt": [
+  "agent",
+  "edit"
+ ],
+ "POST /agent/prompt/estimate": [
+  "agent",
+  "edit"
+ ],
+ "POST /agent/prompt/record": [
+  "agent",
+  "edit"
+ ],
+ "POST /agent/roles": [
+  "roles",
+  "edit"
+ ],
+ "POST /agent/system": [
+  "agent",
+  "edit"
+ ],
+ "POST /agent/voice": [
+  "testing",
+  "edit"
+ ],
+ "POST /agent/voice/settings": [
+  "vendors",
+  "edit"
+ ],
+ "PUT /agent/people/{person_id}/photo": [
+  "people",
+  "edit"
+ ],
+ "WS /agent/call": [
+  "testing",
+  "edit"
+ ],
+ "WS /agent/watch": [
+  "phi",
+  "view"
+ ]
+}

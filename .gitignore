@@ -47,3 +47,4 @@ __pycache__/
 
 # The demo build (npm run demo; docs/ops/DEMO.md)
 console/dist-demo/
+console/dist-shell/
