@@ -2,11 +2,23 @@
 status: sop
 desk_test: none
 sources: []
-updated: 2026-12-02
+updated: 2026-12-08
 ---
 # DeetsHealth — Work log
 
 One dated `##` per sitting, newest first. Never correct an old entry; correct HANDOFF.md.
+
+## 2026-12-08 (Windows) — the README for an outside reader
+- His words: "clean up the readme thoroughly. sending it to a startup founder as a project i
+  worked on, so need it public-facing ready".
+- Rewrote `README.md` for a stranger: what it is, an honest status, what is technically
+  interesting, the call path, the stack, the layout, a fresh-clone run, a short docs map. Cut the
+  internal voice (the owner, dated history, § pointers, HANDOFF first).
+- Then his words: "public demo is live if you want to link it in. add my name / contact info
+  as well please". Added the demo link (`deets.solutions/deetshealth/demo/`, answered 200) and
+  an Author section: name, email, GitHub, the site's Portfolio and Resume pages.
+- Left out: a screenshot (none in `images/` shows the finished console).
+- Checked: `npm run docs:check`. Not committed or pushed.
 
 ## 2026-12-02 (Windows) — the shell: stage 0 of the public demo
 - His words: "Let's chat what it'd take to make DeetsHealth demo-able like DeetsMusic is, even
